@@ -1,0 +1,78 @@
+# Configuration file for fine-tuned code generation models
+
+# Model configurations
+models:
+  codet5:
+    name: "Salesforce/codet5-large"
+    max_length: 512
+    temperature: 0.1
+    do_sample: true
+    top_p: 0.95
+    top_k: 50
+
+  starcoder:
+    name: "bigcode/starcoderbase-1b"
+    max_length: 512
+    temperature: 0.1
+    do_sample: true
+    top_p: 0.95
+    top_k: 50
+
+# Training hyperparameters
+training:
+  sft:
+    learning_rate: 3e-5
+    batch_size: 8
+    num_epochs: 3
+    warmup_steps: 100
+    weight_decay: 0.01
+    gradient_accumulation_steps: 4
+    max_grad_norm: 1.0
+    save_steps: 500
+    eval_steps: 500
+    logging_steps: 100
+
+  dpo:
+    learning_rate: 1e-5
+    batch_size: 8
+    num_epochs: 2
+    beta: 0.1
+    warmup_steps: 50
+    weight_decay: 0.01
+    gradient_accumulation_steps: 4
+    max_grad_norm: 1.0
+    save_steps: 500
+    eval_steps: 500
+    logging_steps: 100
+
+# Data configuration
+data:
+  sft_dataset_size: 1000000
+  dpo_dataset_size: 100000
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+  max_prompt_length: 256
+  max_completion_length: 256
+
+# Hardware configuration
+hardware:
+  num_gpus: 4
+  gpu_memory_gb: 80
+  mixed_precision: "bf16"
+  dataloader_num_workers: 4
+
+# Evaluation metrics
+evaluation:
+  metrics: ["exact_match", "codebleu", "pass_at_k"]
+  pass_at_k_values: [1, 10]
+  num_beams: 4
+  early_stopping: true
+
+# Paths
+paths:
+  data_dir: "./data"
+  model_dir: "./models"
+  output_dir: "./outputs"
+  log_dir: "./logs"
+  cache_dir: "./cache"
